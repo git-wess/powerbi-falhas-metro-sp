@@ -1,0 +1,21 @@
+// Medidas DAX — Falhas Trens e Metrô SP
+// Já embutidas no modelo (fato_falhas.tmdl); cópia para criar manualmente se preferir.
+
+Total Falhas = SUM(fato_falhas[falhas])
+
+Falhas 1º Sem 2026 = CALCULATE([Total Falhas], fato_falhas[periodo] = "2026-S1")
+
+Falhas 1º Sem 2025 = CALCULATE([Total Falhas], fato_falhas[periodo] = "2025-S1")
+
+Variação % Semestre = DIVIDE([Falhas 1º Sem 2026] - [Falhas 1º Sem 2025], [Falhas 1º Sem 2025])
+
+Média Falhas por Dia (1º sem) = DIVIDE([Total Falhas], 181)
+
+Participação % do Total = DIVIDE([Total Falhas], CALCULATE([Total Falhas], ALL(fato_falhas[linha]), ALL(fato_falhas[operadora]), ALL(fato_falhas[grupo])))
+
+Ranking Linha = RANKX(ALL(fato_falhas[linha]), [Total Falhas], , DESC, Dense)
+
+Falhas Série 8/9 = SUM(serie_linhas_8_9[falhas])
+
+Processos Artesp = SUM(processos_artesp[processos_e_notificacoes])
+

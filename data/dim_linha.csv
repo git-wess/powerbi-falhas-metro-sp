@@ -1,0 +1,15 @@
+linha_id,linha,operadora,grupo,modal,cor_hex
+1,1-Azul,Metrô de São Paulo,Estatal (Metrô),Metrô,#0455a1
+2,2-Verde,Metrô de São Paulo,Estatal (Metrô),Metrô,#007a5e
+3,3-Vermelha,Metrô de São Paulo,Estatal (Metrô),Metrô,#ee3724
+4,4-Amarela,ViaQuatro (Grupo Motiva),Concedida,Metrô,#e6b800
+5,5-Lilás,ViaMobilidade (Grupo Motiva),Concedida,Metrô,#9b3894
+7,7-Rubi,TIC Trens,Concedida,Trem metropolitano,#ca016b
+8,8-Diamante,ViaMobilidade (Grupo Motiva),Concedida,Trem metropolitano,#7d8b7f
+9,9-Esmeralda,ViaMobilidade (Grupo Motiva),Concedida,Trem metropolitano,#00a99e
+10,10-Turquesa,CPTM,Estatal (CPTM),Trem metropolitano,#007c8f
+11,11-Coral,CPTM (transição Trivia Trens em 2026),Estatal (CPTM),Trem metropolitano,#f58220
+12,12-Safira,CPTM (transição Trivia Trens em 2026),Estatal (CPTM),Trem metropolitano,#133c8b
+13,13-Jade,CPTM (transição Trivia Trens em 2026),Estatal (CPTM),Trem metropolitano,#00b352
+15,15-Prata,Metrô de São Paulo,Estatal (Metrô),Monotrilho,#8a9199
+17,17-Ouro,Metrô de São Paulo,Estatal (Metrô),Monotrilho,#b08a2e

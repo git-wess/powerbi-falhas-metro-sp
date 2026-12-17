@@ -1,0 +1,16 @@
+# Power BI
+*.pbix
+*.pbit
+**/.pbi/
+*.abf
+*.cache
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporários
+*.tmp
+~$*

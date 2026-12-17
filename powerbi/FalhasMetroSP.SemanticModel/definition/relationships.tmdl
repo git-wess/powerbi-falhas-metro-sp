@@ -1,0 +1,11 @@
+relationship fato-dim-linha
+	fromColumn: fato_falhas.linha_id
+	toColumn: dim_linha.linha_id
+
+relationship serie-dim-linha
+	fromColumn: serie_linhas_8_9.linha_id
+	toColumn: dim_linha.linha_id
+
+relationship fato-dim-operadora
+	fromColumn: fato_falhas.operadora
+	toColumn: dim_operadora.operadora

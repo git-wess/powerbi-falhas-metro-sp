@@ -1,0 +1,55 @@
+table janelas_12m_linhas_8_9
+	lineageTag: janelas-12m
+
+	column janela
+		dataType: string
+		summarizeBy: none
+		lineageTag: janelas-janela
+		sourceColumn: janela
+
+		annotation SummarizationSetBy = Automatic
+
+	column gestao
+		dataType: string
+		summarizeBy: none
+		lineageTag: janelas-gestao
+		sourceColumn: gestao
+
+		annotation SummarizationSetBy = Automatic
+
+	column falhas
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: janelas-falhas
+		sourceColumn: falhas
+
+		annotation SummarizationSetBy = Automatic
+
+	column observacao
+		dataType: string
+		summarizeBy: none
+		lineageTag: janelas-observacao
+		sourceColumn: observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte
+		dataType: string
+		summarizeBy: none
+		lineageTag: janelas-fonte
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition janelas_12m_linhas_8_9 = m
+		mode: import
+		source =
+			let
+			    Fonte = Csv.Document(File.Contents(CaminhoDados & "janelas_12m_linhas_8_9.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+			    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"janela", type text}, {"gestao", type text}, {"falhas", Int64.Type}, {"observacao", type text}, {"fonte", type text}})
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

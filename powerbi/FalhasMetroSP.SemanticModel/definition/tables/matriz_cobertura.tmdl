@@ -1,0 +1,47 @@
+table matriz_cobertura
+	lineageTag: matriz-cobertura
+
+	column ano
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: matriz_cobertura-ano
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column escopo
+		dataType: string
+		summarizeBy: none
+		lineageTag: matriz_cobertura-escopo
+		sourceColumn: escopo
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		summarizeBy: none
+		lineageTag: matriz_cobertura-status
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column observacao
+		dataType: string
+		summarizeBy: none
+		lineageTag: matriz_cobertura-observacao
+		sourceColumn: observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition matriz_cobertura = m
+		mode: import
+		source =
+			let
+			    Fonte = Csv.Document(File.Contents(CaminhoDados & "matriz_cobertura.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+			    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"ano", Int64.Type}, {"escopo", type text}, {"status", type text}, {"observacao", type text}})
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

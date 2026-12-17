@@ -1,0 +1,48 @@
+table processos_artesp
+	lineageTag: processos-artesp
+
+	column ano
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: processos_artesp-ano
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column operadora
+		dataType: string
+		summarizeBy: none
+		lineageTag: processos_artesp-operadora
+		sourceColumn: operadora
+
+		annotation SummarizationSetBy = Automatic
+
+	column processos_e_notificacoes
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: processos_artesp-processos_e_notificacoes
+		sourceColumn: processos_e_notificacoes
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte
+		dataType: string
+		summarizeBy: none
+		lineageTag: processos_artesp-fonte
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition processos_artesp = m
+		mode: import
+		source =
+			let
+			    Fonte = Csv.Document(File.Contents(CaminhoDados & "processos_artesp.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+			    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"ano", Int64.Type}, {"operadora", type text}, {"processos_e_notificacoes", Int64.Type}, {"fonte", type text}})
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

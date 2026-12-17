@@ -1,0 +1,134 @@
+table fato_falhas
+	lineageTag: fato-falhas
+
+	column ano
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: fato_falhas-ano
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column semestre
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: fato_falhas-semestre
+		sourceColumn: semestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo
+		dataType: string
+		summarizeBy: none
+		lineageTag: fato_falhas-periodo
+		sourceColumn: periodo
+
+		annotation SummarizationSetBy = Automatic
+
+	column linha_id
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: fato_falhas-linha_id
+		sourceColumn: linha_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column linha
+		dataType: string
+		summarizeBy: none
+		lineageTag: fato_falhas-linha
+		sourceColumn: linha
+
+		annotation SummarizationSetBy = Automatic
+
+	column operadora
+		dataType: string
+		summarizeBy: none
+		lineageTag: fato_falhas-operadora
+		sourceColumn: operadora
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		summarizeBy: none
+		lineageTag: fato_falhas-grupo
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_registro
+		dataType: string
+		summarizeBy: none
+		lineageTag: fato_falhas-tipo_registro
+		sourceColumn: tipo_registro
+
+		annotation SummarizationSetBy = Automatic
+
+	column falhas
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: fato_falhas-falhas
+		sourceColumn: falhas
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte
+		dataType: string
+		summarizeBy: none
+		lineageTag: fato_falhas-fonte
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	measure 'Total Falhas' = SUM(fato_falhas[falhas])
+		formatString: #,0
+		lineageTag: medida-Total Falhas
+
+	measure 'Falhas 1º Sem 2026' = CALCULATE([Total Falhas], fato_falhas[periodo] = "2026-S1")
+		formatString: #,0
+		lineageTag: medida-Falhas 1º Sem 2026
+
+	measure 'Falhas 1º Sem 2025' = CALCULATE([Total Falhas], fato_falhas[periodo] = "2025-S1")
+		formatString: #,0
+		lineageTag: medida-Falhas 1º Sem 2025
+
+	measure 'Variação % Semestre' = DIVIDE([Falhas 1º Sem 2026] - [Falhas 1º Sem 2025], [Falhas 1º Sem 2025])
+		formatString: 0.0%
+		lineageTag: medida-Variação % Semestre
+
+	measure 'Média Falhas por Dia (1º sem)' = DIVIDE([Total Falhas], 181)
+		formatString: 0.00
+		lineageTag: medida-Média Falhas por Dia (1º sem)
+
+	measure 'Participação % do Total' = DIVIDE([Total Falhas], CALCULATE([Total Falhas], ALL(fato_falhas[linha]), ALL(fato_falhas[operadora]), ALL(fato_falhas[grupo])))
+		formatString: 0.0%
+		lineageTag: medida-Participação % do Total
+
+	measure 'Ranking Linha' = RANKX(ALL(fato_falhas[linha]), [Total Falhas], , DESC, Dense)
+		formatString: #,0
+		lineageTag: medida-Ranking Linha
+
+	measure 'Falhas Série 8/9' = SUM(serie_linhas_8_9[falhas])
+		formatString: #,0
+		lineageTag: medida-Falhas Série 8/9
+
+	measure 'Processos Artesp' = SUM(processos_artesp[processos_e_notificacoes])
+		formatString: #,0
+		lineageTag: medida-Processos Artesp
+
+	partition fato_falhas = m
+		mode: import
+		source =
+			let
+			    Fonte = Csv.Document(File.Contents(CaminhoDados & "fato_falhas.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+			    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"ano", Int64.Type}, {"semestre", Int64.Type}, {"periodo", type text}, {"linha_id", Int64.Type}, {"linha", type text}, {"operadora", type text}, {"grupo", type text}, {"tipo_registro", type text}, {"falhas", Int64.Type}, {"fonte", type text}})
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

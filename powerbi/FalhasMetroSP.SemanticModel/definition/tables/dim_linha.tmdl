@@ -1,0 +1,63 @@
+table dim_linha
+	lineageTag: dim-linha
+
+	column linha_id
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: dim_linha-linha_id
+		sourceColumn: linha_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column linha
+		dataType: string
+		summarizeBy: none
+		lineageTag: dim_linha-linha
+		sourceColumn: linha
+
+		annotation SummarizationSetBy = Automatic
+
+	column operadora
+		dataType: string
+		summarizeBy: none
+		lineageTag: dim_linha-operadora
+		sourceColumn: operadora
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo
+		dataType: string
+		summarizeBy: none
+		lineageTag: dim_linha-grupo
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column modal
+		dataType: string
+		summarizeBy: none
+		lineageTag: dim_linha-modal
+		sourceColumn: modal
+
+		annotation SummarizationSetBy = Automatic
+
+	column cor_hex
+		dataType: string
+		summarizeBy: none
+		lineageTag: dim_linha-cor_hex
+		sourceColumn: cor_hex
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_linha = m
+		mode: import
+		source =
+			let
+			    Fonte = Csv.Document(File.Contents(CaminhoDados & "dim_linha.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+			    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"linha_id", Int64.Type}, {"linha", type text}, {"operadora", type text}, {"grupo", type text}, {"modal", type text}, {"cor_hex", type text}})
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,73 @@
+table serie_linhas_8_9
+	lineageTag: serie-linhas-8-9
+
+	column ano
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: serie_linhas_8_9-ano
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column linha_id
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		lineageTag: serie_linhas_8_9-linha_id
+		sourceColumn: linha_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column linha
+		dataType: string
+		summarizeBy: none
+		lineageTag: serie_linhas_8_9-linha
+		sourceColumn: linha
+
+		annotation SummarizationSetBy = Automatic
+
+	column operadora
+		dataType: string
+		summarizeBy: none
+		lineageTag: serie_linhas_8_9-operadora
+		sourceColumn: operadora
+
+		annotation SummarizationSetBy = Automatic
+
+	column falhas
+		dataType: int64
+		formatString: #,0
+		summarizeBy: sum
+		lineageTag: serie_linhas_8_9-falhas
+		sourceColumn: falhas
+
+		annotation SummarizationSetBy = Automatic
+
+	column recorte
+		dataType: string
+		summarizeBy: none
+		lineageTag: serie_linhas_8_9-recorte
+		sourceColumn: recorte
+
+		annotation SummarizationSetBy = Automatic
+
+	column fonte
+		dataType: string
+		summarizeBy: none
+		lineageTag: serie_linhas_8_9-fonte
+		sourceColumn: fonte
+
+		annotation SummarizationSetBy = Automatic
+
+	partition serie_linhas_8_9 = m
+		mode: import
+		source =
+			let
+			    Fonte = Csv.Document(File.Contents(CaminhoDados & "serie_linhas_8_9.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+			    Tipos = Table.TransformColumnTypes(Cabecalhos, {{"ano", Int64.Type}, {"linha_id", Int64.Type}, {"linha", type text}, {"operadora", type text}, {"falhas", Int64.Type}, {"recorte", type text}, {"fonte", type text}})
+			in
+			    Tipos
+
+	annotation PBI_ResultType = Table
